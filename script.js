@@ -173,6 +173,34 @@ function verificarHinoPalmeiras(total) {
     }
 }
 
+// ÁUDIO DA META DO 15º SALÁRIO.
+
+const audioMetaDilma = new Audio("./meta_dilma.mp3");
+audioMetaDilma.volume = 1;
+
+function verificarAudioMetaDilma(total) {
+
+    const chave = "audio_meta_dilma_15_salario";
+
+    if (
+        total >= 44000000 &&
+        localStorage.getItem(chave) !== "sim"
+    ) {
+
+        audioMetaDilma.play()
+            .then(() => {
+                localStorage.setItem(chave, "sim");
+            })
+            .catch((erro) => {
+                console.warn(
+                    "O navegador bloqueou o áudio ou não encontrou o arquivo:",
+                    erro
+                );
+            });
+
+    }
+}
+
 /* ======================================================
    BUSCAR PLANILHA
 ====================================================== */
@@ -206,7 +234,9 @@ async function carregarPlanilha() {
 
         const totalRealizado =
             converterNumero(dados[5]?.[1]);
+
             verificarHinoPalmeiras(totalRealizado);
+            verificarAudioMetaDilma(totalRealizado);
 
         console.log(
             "Total encontrado em B6:",
