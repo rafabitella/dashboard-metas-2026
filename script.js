@@ -332,7 +332,7 @@ function renderizarCards(total) {
             100
         );
 
-        const necessidadeMes = falta;
+        const necessidadeMes = falta/1 ;
 
         /* IDENTIFICAR META ATINGIDA */
 
