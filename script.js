@@ -22,7 +22,7 @@ const metas = [
         numero: "01"
     },
     {
-        nome: "Final da Libertadores",
+        nome: "Passeio",
         meta: 40000000,
         numero: "02",
         desconto: 0
@@ -36,6 +36,16 @@ const metas = [
         nome: "Bônus",
         meta: 45000000,
         numero: "04"
+    },
+    {
+        nome: "Dia de Folga",
+        meta: 46000000,
+        numero: "05"
+    },
+    {
+        nome: "Confiamos em vocês!",
+        meta: 47000000,
+        numero: "06"
     }
 ];
 
