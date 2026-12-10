@@ -14,6 +14,7 @@ body {
     width: 100%;
     min-height: 100%;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 
 body {
@@ -25,7 +26,9 @@ body {
 .dashboard {
     width: 100%;
     min-height: 100vh;
-    padding: 40px 44px;
+    min-height: 100dvh;
+    height: auto;
+    padding: clamp(12px, 2vw, 28px);
     display: flex;
     flex-direction: column;
 }
@@ -40,7 +43,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 32px;
+    margin-bottom: clamp(12px, 1.8vh, 22px);
 }
 
 .subtitle {
@@ -88,8 +91,8 @@ h1 {
     background: linear-gradient(135deg, #0e2035, #0a1727);
     border: 1px solid #1c3047;
     border-radius: 22px;
-    padding: 28px 34px;
-    margin-bottom: 28px;
+    padding: clamp(12px, 1.8vh, 22px) clamp(16px, 2vw, 28px);
+    margin-bottom: clamp(10px, 1.5vh, 18px);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
 
@@ -123,8 +126,8 @@ h1 {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    flex: 1;
+    grid-auto-rows: minmax(250px, auto);
+    gap: clamp(10px, 1.2vw, 18px);
     min-width: 0;
 }
 
@@ -139,10 +142,10 @@ h1 {
     background: #0c1a2b;
     border: 1px solid #1c3047;
     border-radius: 20px;
-    padding: 24px;
+    padding: clamp(12px, 1.4vw, 20px);
     display: flex;
     flex-direction: column;
-    min-height: 280px;
+    min-height: 250px;
     overflow: hidden;
 
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
@@ -272,7 +275,7 @@ h1 {
     align-items: center;
     gap: 12px;
 
-    margin-bottom: 24px;
+    margin-bottom: clamp(10px, 1.5vh, 18px);
 }
 
 .card-title {
@@ -340,12 +343,12 @@ h1 {
     position: relative;
     z-index: 1;
 
-    height: 31px;
-    font-size: 25px;
+    min-height: 31px;
+    font-size: clamp(17px, 2vw, 25px);
     font-weight: bold;
-    line-height: 31px;
-    margin-bottom: 20px;
-    white-space: nowrap;
+    line-height: 1.2;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
+    overflow-wrap: anywhere;
 }
 
 .card.card-complete .meta-label {
@@ -416,7 +419,7 @@ h1 {
     background: #172b42;
     border-radius: 20px;
     overflow: hidden;
-    margin-bottom: 25px;
+    margin-bottom: clamp(10px, 1.5vh, 18px);
 }
 
 .progress-fill {
@@ -498,10 +501,11 @@ h1 {
 }
 
 .info-value {
-    font-size: 14px;
+    font-size: clamp(10px, 1.15vw, 14px);
     font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
     letter-spacing: -0.2px;
 }
 
@@ -559,8 +563,8 @@ h1 {
 
 footer {
     width: 100%;
-    margin-top: 28px;
-    padding-top: 18px;
+    margin-top: clamp(8px, 1.2vh, 14px);
+    padding-top: clamp(8px, 1vh, 12px);
     border-top: 1px solid #16283b;
 
     display: flex;
@@ -586,40 +590,121 @@ footer strong {
 
 
 /* =====================================================
-   TELAS MENORES
+   LAYOUT RESPONSIVO
 ===================================================== */
 
+/* Tablets e telas menores: duas colunas */
 @media (max-width: 1100px) {
     .dashboard {
-        padding: 30px;
+        padding: 22px;
     }
 
     .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(230px, auto);
+    }
+
+    .total-value {
+        font-size: clamp(34px, 5vw, 56px);
     }
 }
 
+/* Celulares: uma coluna, sem cortar informações */
 @media (max-width: 700px) {
     .dashboard {
-        padding: 20px;
+        padding: 16px;
     }
 
     .header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
+        gap: 12px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 
     h1 {
-        font-size: 32px;
+        font-size: 28px;
     }
 
-    .cards {
-        grid-template-columns: 1fr;
+    .status {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .total-section {
+        padding: 16px;
     }
 
     .total-value {
-        font-size: 42px;
+        font-size: clamp(27px, 8vw, 42px);
+        letter-spacing: -1px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+    }
+
+    .card {
+        min-height: 235px;
+        padding: 16px;
+    }
+
+    .card-title {
+        font-size: 17px;
+        white-space: normal;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        line-height: 1.4;
+        text-align: center;
+    }
+}
+
+/* Em telas largas e baixas, mantém três colunas, mas deixa a página crescer
+   se a altura disponível não for suficiente para mostrar tudo. */
+@media (min-width: 1101px) and (max-height: 700px) {
+    .subtitle {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .total-section {
+        padding: 12px 22px;
+        margin-bottom: 12px;
+    }
+
+    .total-value {
+        font-size: clamp(34px, 4vw, 48px);
+    }
+
+    .card {
+        min-height: 235px;
+    }
+
+    .card-title {
+        font-size: clamp(14px, 1.4vw, 18px);
+    }
+
+    .meta-value {
+        font-size: clamp(17px, 1.7vw, 22px);
+    }
+
+    .info-box {
+        height: auto;
+        min-height: 58px;
+        padding: 8px;
     }
 }
 
