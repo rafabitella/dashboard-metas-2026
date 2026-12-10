@@ -122,69 +122,11 @@ h1 {
 .cards {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     flex: 1;
     min-width: 0;
 }
-
-/* Ajustes para acomodar cinco metas em uma única linha na TV */
-@media (min-width: 1101px) {
-    .card {
-        padding: 16px;
-    }
-
-    .card-header {
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .card-title {
-        font-size: 16px;
-    }
-
-    .card-number {
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
-        font-size: 13px;
-    }
-
-    .meta-value {
-        font-size: 18px;
-        letter-spacing: -0.5px;
-    }
-
-    .progress-label {
-        font-size: 10px;
-    }
-
-    .progress-percent {
-        font-size: 15px;
-    }
-
-    .progress-bar {
-        margin-bottom: 18px;
-    }
-
-    .card-info {
-        gap: 6px;
-    }
-
-    .info-box {
-        padding: 8px;
-    }
-
-    .info-label {
-        font-size: 9px;
-    }
-
-    .info-value {
-        font-size: 11px;
-        letter-spacing: -0.3px;
-    }
-}
-
 
 /* =====================================================
    CARTÃO PADRÃO — META EM ANDAMENTO
